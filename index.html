@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Subam Chatterjee — AI Engineer and Software Developer.">
+  <title>Subam Chatterjee | AI Engineer</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('subam-profile-theme');
+        const theme = saved === 'light' || saved === 'dark' ? saved :
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (_) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6fb; --surface: #fff; --text: #172033; --muted: #657087;
+      --line: #e7eaf1; --chip: #f5f6fa; --accent: #5149d8; --accent-soft: #eeedff;
+      --shadow: 0 24px 70px rgba(26, 37, 68, .11), 0 2px 8px rgba(26, 37, 68, .04);
+      --focus: #5f57e8;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10131c; --surface: #191e2a; --text: #f2f4fa; --muted: #a7afc2;
+      --line: #2c3343; --chip: #222938; --accent: #a49cff; --accent-soft: #302c51;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34), 0 2px 8px rgba(0, 0, 0, .2);
+      --focus: #b0aaff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible, .skill:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .shell { width: min(100% - 40px, 1040px); margin: 0 auto; }
+    header { height: 92px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; letter-spacing: -.03em; }
+    .monogram {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: #fff; background: linear-gradient(135deg, #6678ed, #7657cf); font-size: 13px; letter-spacing: -.04em;
+      box-shadow: 0 5px 14px rgba(91, 88, 210, .22);
+    }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px;
+      padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--text);
+      background: var(--surface); cursor: pointer; transition: border-color .2s, transform .2s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .toggle-icon { width: 17px; height: 17px; display: inline-grid; place-items: center; color: var(--accent); font-size: 17px; }
+    main { min-height: calc(100vh - 150px); display: grid; place-items: center; padding: 20px 0 54px; }
+    .profile-card {
+      position: relative; overflow: visible; width: min(100%, 790px); padding: 54px 62px 42px;
+      border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow);
+    }
+    .profile-card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 5px; border-radius: 28px 28px 0 0;
+      background: linear-gradient(90deg, #6d86ed 0%, #7d6bdc 55%, #a197f4 100%);
+    }
+    .intro { text-align: center; }
+    .avatar-wrap { display: inline-block; position: relative; margin-bottom: 23px; }
+    .avatar {
+      display: block; width: 132px; height: 132px; object-fit: cover; object-position: center;
+      border-radius: 50%; border: 5px solid var(--surface); outline: 1px solid var(--line);
+      box-shadow: 0 9px 25px rgba(31, 41, 75, .12);
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.65rem); line-height: 1.12; letter-spacing: -.055em; }
+    .role { margin: 12px 0 0; font-size: 1.02rem; font-weight: 600; color: var(--accent); letter-spacing: -.015em; }
+    .bio { max-width: 490px; margin: 17px auto 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 8px 13px;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--chip); font-size: .84rem; font-weight: 600;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #31b879; box-shadow: 0 0 0 3px rgba(49, 184, 121, .13); }
+    .divider { height: 1px; background: var(--line); margin: 34px 0 27px; }
+    .section-label { margin: 0 0 15px; text-align: center; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      position: relative; min-height: 42px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 13px;
+      color: var(--text); background: var(--chip); cursor: help; font-size: .88rem; font-weight: 650;
+      transition: transform .18s ease, border-color .18s ease, background-color .18s ease;
+    }
+    .skill:hover, .skill:focus-visible, .skill[aria-expanded="true"] { transform: translateY(-2px); border-color: #aaa5ef; background: var(--accent-soft); }
+    .tooltip {
+      position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 11px); width: max-content; max-width: min(245px, calc(100vw - 32px));
+      padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface);
+      box-shadow: 0 8px 24px rgba(22, 28, 48, .14); font-size: .77rem; font-weight: 500; line-height: 1.45;
+      text-align: center; opacity: 0; visibility: hidden; transform: translate(-50%, 4px); pointer-events: none;
+      transition: opacity .16s ease, transform .16s ease, visibility .16s;
+    }
+    .skill[aria-expanded="true"] .tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .skill:first-child .tooltip { left: 0; transform: translate(0, 4px); }
+    .skill:first-child[aria-expanded="true"] .tooltip { transform: translate(0, 0); }
+    .skill:last-child .tooltip { left: auto; right: 0; transform: translate(0, 4px); }
+    .skill:last-child[aria-expanded="true"] .tooltip { transform: translate(0, 0); }
+    .contact { margin-top: 33px; padding-top: 27px; border-top: 1px solid var(--line); text-align: center; }
+    .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 18px;
+      border: 1px solid transparent; border-radius: 13px; text-decoration: none; cursor: pointer;
+      font-size: .88rem; font-weight: 700; transition: transform .18s, box-shadow .18s, border-color .18s, background .18s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: linear-gradient(135deg, #5968df, #7059cd); box-shadow: 0 7px 17px rgba(91, 91, 208, .23); }
+    .button-primary:hover { box-shadow: 0 10px 22px rgba(91, 91, 208, .3); }
+    .button-secondary { border-color: var(--line); color: var(--text); background: var(--surface); }
+    .button-secondary:hover { border-color: var(--accent); }
+    .button svg, .social-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .socials { display: flex; justify-content: center; gap: 10px; margin-top: 19px; }
+    .social-link {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border: 1px solid transparent;
+      border-radius: 11px; color: var(--muted); text-decoration: none; font-size: .82rem; font-weight: 600; transition: color .18s, background .18s;
+    }
+    .social-link:hover { color: var(--accent); background: var(--accent-soft); }
+    footer { padding: 4px 0 24px; color: var(--muted); text-align: center; font-size: .76rem; }
+    .toast {
+      position: fixed; z-index: 5; left: 50%; bottom: 24px; max-width: calc(100vw - 32px); padding: 12px 17px;
+      border: 1px solid var(--line); border-radius: 13px; color: var(--text); background: var(--surface);
+      box-shadow: var(--shadow); font-size: .88rem; font-weight: 600; opacity: 0; pointer-events: none;
+      transform: translate(-50%, 12px); transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 28px, 500px); }
+      header { height: 76px; }
+      .profile-card { padding: 39px 22px 29px; border-radius: 22px; }
+      .profile-card::before { border-radius: 22px 22px 0 0; }
+      .avatar { width: 116px; height: 116px; }
+      .bio { font-size: .94rem; }
+      .divider { margin: 27px 0 23px; }
+      .skills { gap: 9px; }
+      .skill { padding-inline: 13px; }
+      .contact { margin-top: 27px; padding-top: 23px; }
+      .button { flex: 1 1 145px; }
+      main { min-height: calc(100vh - 130px); padding: 13px 0 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#profile" aria-label="Subam Chatterjee home">
+        <span class="monogram" aria-hidden="true">SC</span><span>Subam Chatterjee</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span class="toggle-icon" aria-hidden="true" id="theme-icon">☾</span><span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main id="profile">
+      <article class="profile-card" aria-labelledby="profile-name">
+        <section class="intro" aria-label="Profile introduction">
+          <div class="avatar-wrap"><img class="avatar" src="assets/Profile_photo.jpg" alt="Portrait of Subam Chatterjee"></div>
+          <h1 id="profile-name">Subam Chatterjee</h1>
+          <p class="role">AI Engineer <span aria-hidden="true">|</span> Software Developer</p>
+          <p class="bio">Building intelligent solutions through AI, machine learning and software engineering.</p>
+          <p class="availability"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</p>
+        </section>
+        <div class="divider" aria-hidden="true"></div>
+        <section aria-labelledby="skills-heading">
+          <h2 class="section-label" id="skills-heading">Technical skills</h2>
+          <div class="skills">
+            <button class="skill" type="button" aria-expanded="false">Python<span class="tooltip" role="tooltip" id="tip-python">Building practical tools and applications with Python.</span></button>
+            <button class="skill" type="button" aria-expanded="false">Generative AI<span class="tooltip" role="tooltip" id="tip-genai">Exploring AI models and intelligent solution design.</span></button>
+            <button class="skill" type="button" aria-expanded="false">AWS<span class="tooltip" role="tooltip" id="tip-aws">Working with cloud services and scalable infrastructure.</span></button>
+          </div>
+        </section>
+        <section class="contact" aria-labelledby="contact-heading">
+          <h2 class="section-label" id="contact-heading">Let’s connect</h2>
+          <div class="contact-actions">
+            <a class="button button-primary" id="email-link" href="mailto:chatterjeesubham715@gmail.com" aria-label="Email Subam">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>Get in touch
+            </a>
+            <button class="button button-secondary" id="copy-email" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy email
+            </button>
+          </div>
+          <nav class="socials" aria-label="Social profiles">
+            <a class="social-link" data-profile="github" aria-label="GitHub profile placeholder; configure its URL in index.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.3 15 3.2a13.2 13.2 0 0 0-7 0C5.5 1.3 4.3 1.6 4.3 1.6a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 8 18.1V22"></path></svg>GitHub
+            </a>
+            <a class="social-link" data-profile="linkedin" aria-label="LinkedIn profile placeholder; configure its URL in index.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4v.01M9 20v-6a5 5 0 0 1 10 0v6M9 9v11"></path></svg>LinkedIn
+            </a>
+          </nav>
+        </section>
+      </article>
+    </main>
+    <footer>Designed with care · <span id="year"></span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const contactConfig = {
+        email: 'chatterjeesubham715@gmail.com',
+        github: 'https://github.com/subhamchatterjee21',
+        linkedin: 'https://www.linkedin.com/in/subam-chatterjee-958672236/'
+      };
+      document.getElementById('email-link').href = `mailto:${contactConfig.email}`;
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function setTheme(theme, persist) {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+        themeIcon.textContent = dark ? '☀' : '☾';
+        if (persist) {
+          try { localStorage.setItem('subam-profile-theme', theme); } catch (_) { /* Theme still works for this visit. */ }
+        }
+      }
+      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
+      function notify(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add('show');
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+      async function copyText(value) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            return;
+          } catch (_) {
+            // Some browsers expose Clipboard API but deny the write; try the fallback.
+          }
+        }
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed'; field.style.opacity = '0'; field.style.pointerEvents = 'none';
+        document.body.appendChild(field);
+        try {
+          field.focus(); field.select(); field.setSelectionRange(0, value.length);
+          if (!document.execCommand('copy')) throw new Error('Clipboard copy was declined');
+        } finally {
+          field.remove();
+        }
+      }
+      document.getElementById('copy-email').addEventListener('click', async () => {
+        try { await copyText(contactConfig.email); notify('Email address copied to clipboard.'); }
+        catch (_) { notify('Could not copy email. Please copy it manually: ' + contactConfig.email); }
+      });
+      const skills = [...document.querySelectorAll('.skill')];
+      const skillTooltips = new Map(skills.map((skill) => [skill, skill.querySelector('[role="tooltip"]')]));
+      let activeSkill = null;
+      let activeSource = null;
+      let focusedSkill = null;
+      let hoveredSkill = null;
+      let pinnedSkill = null;
+      let pinnedByKeyboard = false;
+      let suppressedSkill = null;
+      let lastPointerType = '';
+
+      function setActiveSkill(skill, source) {
+        activeSkill = skill;
+        activeSource = skill ? source : null;
+        skills.forEach((item) => {
+          const open = item === activeSkill;
+          item.setAttribute('aria-expanded', String(open));
+          if (open) item.setAttribute('aria-describedby', skillTooltips.get(item).id);
+          else item.removeAttribute('aria-describedby');
+        });
+      }
+
+      function refreshActiveSkill() {
+        const focused = focusedSkill && focusedSkill !== suppressedSkill ? focusedSkill : null;
+        const hovered = hoveredSkill && hoveredSkill !== suppressedSkill ? hoveredSkill : null;
+        const pinned = pinnedSkill && pinnedSkill !== suppressedSkill ? pinnedSkill : null;
+        if (pinned) setActiveSkill(pinned, 'pinned');
+        else if (focused) setActiveSkill(focused, 'focus');
+        else if (hovered) setActiveSkill(hovered, 'hover');
+        else setActiveSkill(null, null);
+      }
+
+      skills.forEach((skill) => {
+        skill.addEventListener('focus', () => {
+          focusedSkill = skill;
+          suppressedSkill = null;
+          if (pinnedSkill !== skill) { pinnedSkill = null; pinnedByKeyboard = false; }
+          refreshActiveSkill();
+        });
+        skill.addEventListener('blur', () => {
+          focusedSkill = null;
+          if (suppressedSkill === skill) suppressedSkill = null;
+          if (pinnedByKeyboard && pinnedSkill === skill) { pinnedSkill = null; pinnedByKeyboard = false; }
+          refreshActiveSkill();
+        });
+        skill.addEventListener('pointerdown', (event) => { lastPointerType = event.pointerType; });
+        skill.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            hoveredSkill = skill;
+            if (pinnedSkill !== skill) { pinnedSkill = null; pinnedByKeyboard = false; }
+            refreshActiveSkill();
+          }
+        });
+        skill.addEventListener('pointerleave', (event) => {
+          if (event.pointerType === 'mouse' && hoveredSkill === skill) { hoveredSkill = null; refreshActiveSkill(); }
+        });
+        skill.addEventListener('click', () => {
+          if (lastPointerType === 'touch' || lastPointerType === 'mouse') {
+            const isPinned = pinnedSkill === skill && !pinnedByKeyboard;
+            pinnedSkill = isPinned ? null : skill;
+            pinnedByKeyboard = false;
+            suppressedSkill = null;
+            refreshActiveSkill();
+          }
+          lastPointerType = '';
+        });
+        skill.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            suppressedSkill = focusedSkill || activeSkill;
+            if (pinnedSkill === suppressedSkill) { pinnedSkill = null; pinnedByKeyboard = false; }
+            if (hoveredSkill === suppressedSkill) hoveredSkill = null;
+            refreshActiveSkill();
+            return;
+          }
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            const isPinned = pinnedSkill === skill && pinnedByKeyboard;
+            pinnedSkill = isPinned ? null : skill;
+            pinnedByKeyboard = !isPinned;
+            suppressedSkill = null;
+            refreshActiveSkill();
+          }
+        });
+      });
+      document.querySelectorAll('[data-profile]').forEach((link) => {
+        const url = contactConfig[link.dataset.profile];
+        if (url) {
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.removeAttribute('aria-label');
+        } else {
+          link.removeAttribute('href');
+          link.setAttribute('aria-disabled', 'true');
+        }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
